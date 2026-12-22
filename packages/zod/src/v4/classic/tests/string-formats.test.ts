@@ -123,3 +123,14 @@ test("z.hex", () => {
   expect(hexSchema.safeParse("hello world").success).toBe(false);
   expect(hexSchema.safeParse("123-abc").success).toBe(false);
 });
+
+test("z.stringFormat with a global or sticky regex", () => {
+  for (const regex of [/a/g, /a/y]) {
+    const schema = z.stringFormat("has-a", regex);
+    for (let i = 0; i < 4; i++) {
+      expect(schema.safeParse("a").success).toBe(true);
+    }
+    expect(schema.safeParse("b").success).toBe(false);
+    expect(schema.safeParse("a").success).toBe(true);
+  }
+});
